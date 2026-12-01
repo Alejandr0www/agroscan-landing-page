@@ -1,0 +1,70 @@
+/* Dashboard de riesgo de AgroScan */
+.dash-cta{grid-column:1/-1;background:#edf4df;border-color:#c9dcae}
+.dash-cta button{background:#274d38;color:#fff}
+.dash-cta button:hover{background:#1d3b2a}
+.dash-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.dash-head>div:first-child{flex:1 1 320px}
+.dash-head em{font-style:normal;font-weight:700;color:#8a6a10}
+.sync-box{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:330px}
+.sync{font-size:12px;font-weight:700;padding:7px 10px;border-radius:999px;line-height:1.3}
+.sync.ok{background:#e3f1dc;color:#24572f}
+.sync.wait{background:#fff3cf;color:#7a5a00}
+.sync.off{background:#fde4df;color:#922b1c}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.counters div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;border-top:4px solid #274d38}
+.counters b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}
+.counters span{font-size:12px;color:var(--muted);font-weight:700}
+.counters .c-bajo{border-top-color:#3f8a4f}.counters .c-medio{border-top-color:#d9a21b}.counters .c-critico{border-top-color:#c2412d}
+.dash-block{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.dash-block>h4,.block-head h4{font-size:15px;margin-bottom:12px}
+.block-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.block-head select{width:auto;max-width:100%;margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;background:#fff}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill.bajo{background:#e3f1dc;color:#24572f}.pill.medio{background:#fff0c2;color:#7a5600}.pill.critico{background:#fbd9d2;color:#8f2414}.pill.ok{background:#e6ece9;color:#2e4a3a}
+.priority{display:flex;justify-content:space-between;align-items:center;gap:14px;border-left:5px solid #d9a21b;background:#fffaf0;border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.priority.critico{border-left-color:#c2412d;background:#fff4f1}
+.priority.done{opacity:.6}
+.priority h4{font-size:15px;margin:6px 0 4px}
+.priority .todo{margin:0;font-size:13px}
+.priority button{flex:none}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.risk-card{display:flex;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px}
+.risk-card h4{font-size:14px;margin:0 0 2px}
+.risk-card p{font-size:12px;margin:0 0 6px}
+.risk-card strong{display:block;font-size:13px}
+.risk-card .score{font-size:12px;color:var(--muted)}
+.light{display:flex;flex-direction:column;gap:4px;background:#22342a;padding:5px;border-radius:9px;height:max-content}
+.light i{width:13px;height:13px;border-radius:50%;background:#45564b}
+.risk-card.critico .light i:nth-child(1){background:#e2533b;box-shadow:0 0 6px #e2533b}
+.risk-card.medio .light i:nth-child(2){background:#f0b72a;box-shadow:0 0 6px #f0b72a}
+.risk-card.bajo .light i:nth-child(3){background:#4caf5f;box-shadow:0 0 6px #4caf5f}
+.risk-card.critico strong{color:#a52e1c}.risk-card.medio strong{color:#7a5600}.risk-card.bajo strong{color:#24572f}
+.dash-two{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.dash-two .dash-block{margin-bottom:14px}
+.trend{width:100%;height:auto;display:block}
+.trend text{font-size:10px;fill:#6b7b70}
+.trend polyline{fill:none;stroke:#274d38;stroke-width:2.5;stroke-linejoin:round}
+.trend circle{fill:#274d38}
+.band.b-low,.legend .b-low{fill:#e8f4e3;background:#cfe6c6}
+.band.b-mid,.legend .b-mid{fill:#fff6dc;background:#f6dc8c}
+.band.b-high,.legend .b-high{fill:#fdebe7;background:#f2b5a8}
+.legend{font-size:12px;margin:6px 0 0;display:flex;gap:6px;align-items:center}
+.legend span{width:12px;height:12px;border-radius:3px;display:inline-block;margin-left:8px}
+.alert-history{list-style:none;padding:0;margin:0}
+.alert-history li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #eef2ea;font-size:13px}
+.alert-history li:first-child{border-top:0;padding-top:0}
+.alert-history small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.table-wrap{overflow-x:auto}
+.plots{width:100%;border-collapse:collapse;font-size:13px}
+.plots th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:0 8px 8px;border-bottom:1px solid var(--line)}
+.plots td{padding:10px 8px;border-bottom:1px solid #eef2ea;vertical-align:top}
+.plots small{color:var(--muted)}
+.link-button{background:none;border:0;color:#2b563b;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.plots .detail td{background:#f6f9f1}
+.signals{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted)}
+.signals b{color:var(--ink)}
+.plots .detail p{font-size:12px;margin:8px 0 0}
+body.sun .dash-block,body.sun .counters div,body.sun .risk-card{border:2px solid #173f21}
+body.sun .sync,body.sun .pill{outline:1px solid currentColor}
+@media(max-width:800px){.dash-two{grid-template-columns:1fr}.counters{grid-template-columns:repeat(2,1fr)}.sync-box{align-items:flex-start}}
+@media(max-width:450px){.trend text{font-size:19px}.trend circle{r:4}.trend polyline{stroke-width:3.5}.priority{flex-direction:column;align-items:flex-start}.plots th:nth-child(2),.plots td:nth-child(2){display:none}}
