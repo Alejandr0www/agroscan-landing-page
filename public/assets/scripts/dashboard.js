@@ -186,6 +186,7 @@ content.addEventListener('submit', event => {
   document.querySelector('#result').insertAdjacentHTML('beforeend', `<p class="scan-impact">Riesgo de ${escapeText(change.plot.name)}: ${moved} (${change.before.score} → ${change.after.score}). <button type="button" class="link-button" data-go="dashboard">Ver panel de riesgo →</button></p>`);
 });
 content.addEventListener('click', event => {
+  const summary = event.target.closest('#dash-more > summary'); if (summary) { dashboardMore = !summary.parentElement.open; return; }
   if (event.target.id === 'sync-now') { if (syncNow()) notify('Datos sincronizados.'); renderDashboard(); return; }
   if (event.target.id === 'reset-plots') { savePlots(defaultPlots.map(p => ({...p}))); dashSave('agroscan-alert-history', []); renderDashboard(); notify('Se restablecieron los datos de ejemplo.'); return; }
   const detail = event.target.closest('[data-detail]');
