@@ -10,7 +10,7 @@
 .sync.ok{background:#e3f1dc;color:#24572f}
 .sync.wait{background:#fff3cf;color:#7a5a00}
 .sync.off{background:#fde4df;color:#922b1c}
-.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.counters{display:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
 .counters div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;border-top:4px solid #274d38}
 .counters b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}
 .counters span{font-size:12px;color:var(--muted);font-weight:700}
@@ -68,3 +68,21 @@ body.sun .dash-block,body.sun .counters div,body.sun .risk-card{border:2px solid
 body.sun .sync,body.sun .pill{outline:1px solid currentColor}
 @media(max-width:800px){.dash-two{grid-template-columns:1fr}.counters{grid-template-columns:repeat(2,1fr)}.sync-box{align-items:flex-start}}
 @media(max-width:450px){.trend text{font-size:19px}.trend circle{r:4}.trend polyline{stroke-width:3.5}.priority{flex-direction:column;align-items:flex-start}.plots th:nth-child(2),.plots td:nth-child(2){display:none}}
+/* v2: panel simplificado */
+.dash-head h3{margin-bottom:4px}
+.sync-box .link-button{font-size:12px}
+.mini-count{margin:0 0 12px;display:flex;gap:6px;flex-wrap:wrap}
+.risk-card .why{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.all-good{background:#e8f4e3;border-left:5px solid #3f8a4f;border-radius:6px;padding:12px 14px;margin:0;color:#24572f!important;font-weight:700}
+.dash-tip{font-size:13px;margin:12px 0 0}
+.dash-more{margin:4px 0 14px}
+.dash-more>summary{cursor:pointer;font-weight:700;color:#2b563b;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;list-style-position:inside}
+.dash-more[open]>summary{margin-bottom:14px}
+.alert-history .empty{color:var(--muted);font-size:13px;display:block}
+.trend circle.est{fill:#fff;stroke:#274d38;stroke-width:1.5}
+.legend .dot{border-radius:50%;width:10px;height:10px;border:1.5px solid #274d38}
+.legend .dot.real{background:#274d38}.legend .dot.est{background:#fff}
+.scan-impact{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px}
+body.sun .dash-more>summary{border:2px solid #173f21}
+#scan-form:has(#scan-plot) label[for=crop],#scan-form:has(#scan-plot) #crop{display:none}
+.app-shell>*,.app-body,#view-content,.dash-two>*{min-width:0}
