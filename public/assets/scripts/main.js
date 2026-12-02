@@ -93,3 +93,14 @@ if (sessionStorage.getItem('agroscan-session')) {
   });
 }
 if (location.hash === '#registro') authTab('register');
+
+// Public, account-free diagnosis simulation.
+const publicDemo = document.querySelector('#public-demo-form');
+if (publicDemo) publicDemo.addEventListener('submit', event => {
+  event.preventDefault();
+  const choice = publicDemo.querySelector('input[name="demo-crop"]:checked');
+  if (!choice) { publicDemo.reportValidity(); return; }
+  const potato = choice.value === 'papa';
+  const result = potato ? 'Posible rancha' : 'Posible roya';
+  document.querySelector('#public-demo-result').innerHTML = '<p class="eyebrow">SIMULACIÓN · RESULTADO DE EJEMPLO</p><h3>' + result + '</h3><p>Cultivo: ' + (potato ? 'Papa' : 'Maíz') + '</p><p><span class="demo-severity">Severidad moderada</span> · Confianza ilustrativa: ' + (potato ? '86' : '82') + '%</p><p>Observa las hojas vecinas, registra los síntomas y solicita una evaluación técnica.</p><p class="demo-warning">No se analizó una fotografía real. Consulta a un especialista antes de aplicar cualquier producto.</p>';
+});
