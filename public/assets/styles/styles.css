@@ -87,3 +87,8 @@
 @media(max-width:1050px){.dashboard-page .core-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.dashboard-page .core-actions button,.dashboard-page .quick-actions button{flex:1 1 130px}.dashboard-page .connection-label{width:100%}.dashboard-page .capture-guide img{height:180px}}
 @media(max-width:390px){.dashboard-page .core-metrics{grid-template-columns:1fr}.dashboard-page .app-body{padding:12px}.dashboard-page .app-card{padding:13px}}
+
+/* Official logo in the authenticated sidebar. */
+.dashboard-page .dashboard-brand{background:#fff;display:flex;align-items:center;justify-content:center;padding:10px 12px}
+.dashboard-page .dashboard-brand .brand-logo{display:block;width:100%;max-width:185px;height:auto;object-fit:contain}
+@media(max-width:760px){.dashboard-page .dashboard-brand{width:max-content;max-width:100%;padding:7px 10px}.dashboard-page .dashboard-brand .brand-logo{max-width:150px}}

@@ -13,7 +13,7 @@
   const dateText=s=>new Date(s).toLocaleString("es-PE");
   const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   const head=(eyebrow,title,description)=>`<p class="eyebrow">${eyebrow}</p><h3>${title}</h3><p>${description}</p>`;
-  const card=(title,description,view,label)=>`<article class="app-card"><h4>${title}</h4><p>${description}</p><button data-go="${view}">${label} →</button></article>`;
+  const card=(title,description,view,label)=>`<article class="app-card"><h4>${title}</h4><p>${description}</p><button data-go="${view}">${label}</button></article>`;
   const options=(items,selected)=>items.map(x=>`<option value="${safe(x)}" ${x===selected?"selected":""}>${safe(x)}</option>`).join("");
   const plotOptions=()=>getPlots().map(p=>`<option value="${safe(p.id)}">${safe(p.name)} · ${safe(p.crop)}</option>`).join("");
   const pills=(level)=>`<span class="pill ${level==="Severo"?"critico":level==="Moderado"?"medio":"bajo"}">${safe(level)}</span>`;

@@ -75,3 +75,16 @@
  .landing-page .landing-footer>div:first-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){html:has(.landing-page){scroll-behavior:auto}}
+
+/* Official brand image and understated navigation. */
+.landing-page .brand{display:inline-flex;align-items:center;line-height:1}
+.landing-page .brand-logo{display:block;width:164px;height:auto;max-width:100%;object-fit:contain}
+.landing-page footer .brand-logo{background:#fff;border-radius:5px;padding:7px 10px;width:178px}
+.landing-page .menu-lines{display:inline-block;position:relative;width:16px;height:12px;margin-left:6px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:middle}
+.landing-page .menu-lines:after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid currentColor}
+.landing-page .cards article h3{margin-top:14px}
+.landing-page .feature-grid article h3{margin-top:0}
+.landing-page .ribbon-inner span+span{border-left:1px solid #abbc85;padding-left:15px}
+.landing-page .video-placeholder{background:#244c38}
+.landing-page .video-placeholder p{margin:0}
+@media(max-width:800px){.landing-page .ribbon-inner span+span{border:0;padding-left:0}.landing-page .brand-logo{width:146px}}

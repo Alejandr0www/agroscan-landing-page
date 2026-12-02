@@ -140,7 +140,7 @@ function renderDashboard() {
 
   content.innerHTML = `<div class="dash-head"><div><p class="eyebrow">PANEL DE RIESGO · DATOS DE EJEMPLO</p><h3>${role === 'agricultor' ? 'Antes de que se malogre' : 'Seguimiento de parcelas'}</h3></div><div class="sync-box">${syncLabel()}<button type="button" class="link-button" id="sync-now">Sincronizar ahora</button></div></div>
   <section class="dash-block"><h4>Prioridad hoy</h4>${priorityHtml}</section>
-  <section class="dash-block"><div class="block-head"><h4>${role === 'agricultor' ? 'Tus parcelas' : 'Parcelas de ejemplo'}</h4><p class="mini-count"><span class="pill bajo">${count('bajo')} sanas</span> <span class="pill medio">${count('medio')} en observación</span> <span class="pill critico">${count('critico')} en alerta</span></p></div><div class="risk-grid">${cards}</div>${role !== 'cooperativa' ? '<p class="dash-tip">Analiza una hoja para actualizar el riesgo de una parcela. <button type="button" class="link-button" data-go="scan">Analizar una hoja →</button></p>' : '<p class="dash-tip">Vista de seguimiento de ejemplo. Las acciones de campo corresponden al agricultor o técnico.</p>'}</section>
+  <section class="dash-block"><div class="block-head"><h4>${role === 'agricultor' ? 'Tus parcelas' : 'Parcelas de ejemplo'}</h4><p class="mini-count"><span class="pill bajo">${count('bajo')} sanas</span> <span class="pill medio">${count('medio')} en observación</span> <span class="pill critico">${count('critico')} en alerta</span></p></div><div class="risk-grid">${cards}</div>${role !== 'cooperativa' ? '<p class="dash-tip">Analiza una hoja para actualizar el riesgo de una parcela. <button type="button" class="link-button" data-go="scan">Analizar una hoja</button></p>' : '<p class="dash-tip">Vista de seguimiento de ejemplo. Las acciones de campo corresponden al agricultor o técnico.</p>'}</section>
   <details class="dash-more" id="dash-more" ${dashboardMore ? 'open' : ''}><summary>Ver más: tendencia, historial y estado de cada parcela</summary>
   <div class="dash-two"><section class="dash-block"><div class="block-head"><h4>Tendencia de riesgo · 14 días</h4><select id="trend-plot" aria-label="Parcela del gráfico">${data.map(p => `<option value="${p.id}" ${p.id === selected.id ? 'selected' : ''}>${escapeText(p.name)}</option>`).join('')}</select></div>${trendChart(riskSeries(selected, log))}<p class="legend"><span class="b-low"></span>Bajo <span class="b-mid"></span>Medio <span class="b-high"></span>Crítico <span class="dot real"></span>Registrado <span class="dot est"></span>Estimado</p></section>
   <section class="dash-block"><h4>Historial de alertas</h4><ul class="alert-history">${historyHtml}</ul></section></div>
@@ -184,7 +184,7 @@ content.addEventListener('submit', event => {
   if (!change) return;
   currentResult.plot = change.plot.name;
   const moved = change.before.level === change.after.level ? `sigue en <strong>${levelText[change.after.level]}</strong>` : `pasó de ${levelText[change.before.level]} a <strong>${levelText[change.after.level]}</strong>`;
-  document.querySelector('#result').insertAdjacentHTML('beforeend', `<p class="scan-impact">Riesgo de ${escapeText(change.plot.name)}: ${moved} (${change.before.score} → ${change.after.score}). <button type="button" class="link-button" data-go="dashboard">Ver panel de riesgo →</button></p>`);
+  document.querySelector('#result').insertAdjacentHTML('beforeend', `<p class="scan-impact">Riesgo de ${escapeText(change.plot.name)}: ${moved} (${change.before.score} ${change.after.score}). <button type="button" class="link-button" data-go="dashboard">Ver panel de riesgo</button></p>`);
 });
 content.addEventListener('click', event => {
   const summary = event.target.closest('#dash-more > summary'); if (summary) { dashboardMore = !summary.parentElement.open; return; }
@@ -203,7 +203,7 @@ content.addEventListener('click', event => {
     const after = plotRisk(plot);
     addHistory({plot: plot.name, text: risk.main.done, state: 'Atendida'});
     queueChange(); renderDashboard();
-    notify(`${plot.name}: ${risk.main.done.toLowerCase()}. Riesgo ${levelText[risk.level]} → ${levelText[after.level]} (${risk.score} → ${after.score}).`);
+    notify(`${plot.name}: ${risk.main.done.toLowerCase()}. Riesgo ${levelText[risk.level]} ${levelText[after.level]} (${risk.score} ${after.score}).`);
   }
 });
 ['online', 'offline'].forEach(type => window.addEventListener(type, () => {
