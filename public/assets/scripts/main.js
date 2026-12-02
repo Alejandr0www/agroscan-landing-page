@@ -39,6 +39,39 @@ function beginSession(account) {
 loginTab.addEventListener('click', () => authTab('login'));
 registerTab.addEventListener('click', () => authTab('register'));
 document.querySelectorAll('[data-auth-open]').forEach(link => link.addEventListener('click', () => authTab(link.dataset.authOpen)));
+
+const regEmail = document.querySelector('#register-email');
+const regPassword = document.querySelector('#register-password');
+const regConfirm = document.querySelector('#register-confirm');
+function validRegistrationEmail(value) {
+  return /^[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.com$/i.test(value) && !value.split('@')[0].startsWith('.') && !value.split('@')[0].endsWith('.') && !value.split('@')[0].includes('..');
+}
+function passwordLevel(value) {
+  if (!value) return 0;
+  const variety = [/[a-z]/.test(value), /[A-Z]/.test(value), /\d/.test(value), /[^a-zA-Z0-9\s]/.test(value)].filter(Boolean).length;
+  if (value.length < 8 || /^(.)\1+$/.test(value) || /^(password|contraseña|12345678|qwerty123|agroscan123)[!0-9]*$/i.test(value)) return 1;
+  return value.length >= 12 && variety >= 3 ? 3 : value.length >= 12 || variety >= 3 ? 2 : 1;
+}
+function registrationFeedback(id, message, level) {
+  const el = document.getElementById(id);
+  el.dataset.level = level;
+  el.textContent = message;
+}
+function updateRegistrationFeedback() {
+  const email = regEmail.value.trim();
+  const emailOK = validRegistrationEmail(email);
+  registrationFeedback('register-email-note', !email ? 'Usa un correo que termine en .com.' : emailOK ? 'Formato de correo válido.' : 'Ingresa un correo válido que termine en .com.', !email ? 0 : emailOK ? 3 : 1);
+  regEmail.setCustomValidity(email && !emailOK ? 'Ingresa un correo válido que termine en .com.' : '');
+  const level = passwordLevel(regPassword.value);
+  registrationFeedback('register-strength', ['', 'Contraseña insegura', 'Contraseña media', 'Contraseña segura'][level], level);
+  document.getElementById('strength-fill').dataset.level = level;
+  const match = regConfirm.value === regPassword.value;
+  registrationFeedback('register-match', !regConfirm.value ? '' : match ? 'Las contraseñas coinciden.' : 'Las contraseñas no coinciden.', !regConfirm.value ? 0 : match ? 3 : 1);
+  regConfirm.setCustomValidity(regConfirm.value && !match ? 'Las contraseñas no coinciden.' : '');
+}
+[regEmail,regPassword,regConfirm].forEach(el => el.addEventListener('input',updateRegistrationFeedback));
+registerForm.addEventListener('reset',()=>queueMicrotask(updateRegistrationFeedback));
+
 registerForm.addEventListener('submit', async event => {
   event.preventDefault();
   const button = registerForm.querySelector('button[type="submit"]');
@@ -46,6 +79,8 @@ registerForm.addEventListener('submit', async event => {
   const email = document.querySelector('#register-email').value.trim().toLowerCase();
   const password = document.querySelector('#register-password').value;
   const confirm = document.querySelector('#register-confirm').value;
+  if (!validRegistrationEmail(email)) { authStatus.textContent = 'Ingresa un correo válido que termine en .com.'; return; }
+  if (password.length < 8) { authStatus.textContent = 'Usa al menos 8 caracteres.'; return; }
   if (!name) { authStatus.textContent = 'Escribe tu nombre.'; return; }
   if (password !== confirm) { authStatus.textContent = 'Las contraseñas no coinciden.'; return; }
   button.disabled = true;

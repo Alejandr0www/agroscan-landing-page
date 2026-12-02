@@ -207,6 +207,7 @@ const translations = {
   "Observa las hojas vecinas, registra los síntomas y solicita una evaluación técnica.": "Waq rapikunata qaway, unquypa rikuriyninkunata qillqay, técnicota qawananta mañakuy.",
   "No se analizó una fotografía real. Consulta a un especialista antes de aplicar cualquier producto.": "Manam chiqap fotota analizakurqachu. Ima productota manaraq churachkaspa especialistata tapuy."
 };
+Object.assign(translations, {"Usa un correo que termine en .com.":"Correo .com nisqawan tukukuqta llamk'achiy.","Formato de correo válido.":"Correo formato allinmi.","Ingresa un correo válido que termine en .com.":"Allin correo .com nisqawan tukukuqta qillqay.","Usa al menos 8 caracteres; combina letras, números y símbolos.":"8 caracterkunata utaq aswanta qillqay; letrakunata, yupaykunata, simbolokunata ima chaqruy.","Contraseña insegura":"Mana allin waqaychasqa kichana simi","Contraseña media":"Chawpi waqaychasqa kichana simi","Contraseña segura":"Allin waqaychasqa kichana simi","Las contraseñas coinciden.":"Kichana simikuna kikillanmi.","Usa al menos 8 caracteres.":"8 caracterkunata utaq aswanta qillqay."});
 const originalText = new WeakMap();
 const originalAttrs = new WeakMap();
 let language = 'es';
@@ -259,7 +260,7 @@ const observer = new MutationObserver(records => {
   }
   translateLanding();
 });
-for (const id of ['auth-status','contact-status','public-demo-result']) {
+for (const id of ['auth-status','contact-status','public-demo-result','register-email-note','register-strength','register-match']) {
   const el = document.getElementById(id);
   if (el) observer.observe(el,{childList:true,subtree:true,characterData:true});
 }
