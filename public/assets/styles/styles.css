@@ -50,3 +50,40 @@
   .dashboard-page .risk-grid,.dashboard-page .role-counters{grid-template-columns:1fr}
   .dashboard-page .dash-block{padding:12px}
 }
+
+/* Core dashboard: responsive workflows and accessible field controls */
+.dashboard-page .core-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.dashboard-page .core-grid>*,.dashboard-page .filter-grid>*{min-width:0}
+.dashboard-page .core-spaced{margin-top:16px}
+.dashboard-page .core-actions,.dashboard-page .quick-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0}
+.dashboard-page .core-actions button,.dashboard-page .quick-actions button{min-height:44px}
+.dashboard-page .core-actions .button,.dashboard-page .quick-actions .button{background:#315e43;color:white}
+.dashboard-page .core-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.dashboard-page .core-metrics>div{border:1px solid var(--line);padding:15px;border-radius:8px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.dashboard-page .core-metrics b{font-size:26px}
+.dashboard-page .core-metrics small{color:var(--muted)}
+.dashboard-page .core-callout{background:#edf4df;border-left:4px solid #638341;padding:12px 15px;margin:12px 0;overflow-wrap:anywhere}
+.dashboard-page .capture-guide{position:relative;border:2px dashed #638341;border-radius:8px;overflow:hidden;background:#eff3e5;margin-top:12px;display:grid;place-items:center;min-height:160px}
+.dashboard-page .capture-guide img{display:block;width:100%;height:220px;object-fit:contain}
+.dashboard-page .capture-guide span{position:absolute;bottom:8px;background:#203a2d;color:#fff;padding:4px 12px;border-radius:5px;font-size:13px}
+.dashboard-page .reference-leaf,.dashboard-page .compare-photo{max-width:100%;height:180px;object-fit:contain;display:block;margin:8px auto}
+.dashboard-page .connection-label{font-size:11px;letter-spacing:0;color:#315e43;background:#edf4df;padding:5px 8px;border-radius:6px;overflow-wrap:anywhere}
+.dashboard-page .app-top>div{flex-wrap:wrap}
+.dashboard-page .core-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dashboard-page .zone-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;background:#f1f5e9;padding:16px;border-radius:8px}
+.dashboard-page .zone-tile{border:1px solid #849a79;border-radius:10px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#203a2d;overflow-wrap:anywhere}
+.dashboard-page .zone-tile b{font-size:32px}.dashboard-page .zone-low{background:#dcebcf}.dashboard-page .zone-mid{background:#ffedbd}.dashboard-page .zone-high{background:#f5c7be}
+.dashboard-page .filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.dashboard-page .filter-grid label{margin:0}.dashboard-page .filter-grid select,.dashboard-page .filter-grid input{margin-top:5px}
+.dashboard-page .app-body :is(input,textarea,select){max-width:100%}
+.dashboard-page .history-item{overflow-wrap:anywhere}
+.dashboard-page.gloves :is(button,input,select){min-height:64px}
+.dashboard-page.gloves .core-actions,.dashboard-page.gloves #dashboard-nav{gap:12px}
+.dashboard-page.sun{--ink:#000;--muted:#111;--line:#000}
+.dashboard-page.sun :is(.app-body,.app-card,.dash-block,.core-callout,.risk-card,.role-counters div){background:#fff;color:#000;border-color:#000}
+.dashboard-page.sun .app-body :is(p,small,label){color:#000}
+.dashboard-page.sun :is(.button,.small-button){background:#0b3d12;color:#fff}
+.dashboard-page.sun :is(input,select,textarea){border:2px solid #000;color:#000}
+@media(max-width:1050px){.dashboard-page .core-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.dashboard-page .core-actions button,.dashboard-page .quick-actions button{flex:1 1 130px}.dashboard-page .connection-label{width:100%}.dashboard-page .capture-guide img{height:180px}}
+@media(max-width:390px){.dashboard-page .core-metrics{grid-template-columns:1fr}.dashboard-page .app-body{padding:12px}.dashboard-page .app-card{padding:13px}}

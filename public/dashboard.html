@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/styles/dashboard.css">
 <script defer src="assets/scripts/app.js"></script>
 <script defer src="assets/scripts/dashboard.js"></script>
+<script defer src="assets/scripts/core.js"></script>
 </head>
 <body class="dashboard-page">
 <div class="app-shell is-authenticated" id="dashboard-shell" hidden>
@@ -22,12 +23,12 @@
 <button data-view="history">▤ &nbsp; Historial</button>
 <button data-view="consult">✉ &nbsp; Consultar a un técnico</button>
 <button data-view="segment">▦ &nbsp; Mi espacio por perfil</button>
-<button data-view="settings">⚙ &nbsp; Preferencias</button>
+<button data-view="parcels">▦ &nbsp; Mis parcelas</button><button data-view="treatments">▤ &nbsp; Tratamientos</button><button data-view="route">⌖ &nbsp; Ruta de inspección</button><button data-view="inbox">✉ &nbsp; Consultas</button><button data-view="community">▦ &nbsp; Mapa y reportes</button><button data-view="connection">↻ &nbsp; Conexión</button><button data-view="settings">⚙ &nbsp; Preferencias</button>
 </nav>
 <div class="aside-foot">Proyecto académico<br>Datos guardados en este navegador</div>
 </aside>
 <main class="app-body">
-<div class="app-top"><div><button id="dashboard-menu" class="small-button" aria-controls="dashboard-nav" aria-expanded="false">☰ Menú</button><span id="account-label">PANEL DE DEMOSTRACIÓN</span></div><button id="logout" class="plain">Cerrar sesión</button></div>
+<div class="app-top"><div><button id="dashboard-menu" class="small-button" aria-controls="dashboard-nav" aria-expanded="false">☰ Menú</button><span id="account-label">PANEL DE DEMOSTRACIÓN</span><span id="global-connection" role="status" class="connection-label"></span></div><button id="logout" class="plain">Cerrar sesión</button></div>
 <div id="app-view"><div id="view-content"></div><p id="app-status" class="status" role="status" aria-live="polite"></p></div>
 </main>
 </div>

@@ -94,19 +94,19 @@ function syncLabel() {
   const sync = dashState('agroscan-sync', {last: 0, pending: 0});
   const ago = sync.last ? Math.max(0, Math.round((Date.now() - sync.last) / 60000)) : null;
   const when = ago === null ? 'aún no sincronizado' : ago < 1 ? 'hace menos de 1 min' : ago < 60 ? `hace ${ago} min` : `el ${new Date(sync.last).toLocaleString('es-PE')}`;
-  if (!navigator.onLine) return `<span class="sync off" role="status">● Sin conexión · ${sync.pending} cambio(s) pendiente(s)</span>`;
+  if (!(window.agroscanOnline ? window.agroscanOnline() : navigator.onLine)) return `<span class="sync off" role="status">● Sin conexión · ${sync.pending} cambio(s) pendiente(s)</span>`;
   if (sync.pending) return `<span class="sync wait" role="status">● ${sync.pending} cambio(s) por sincronizar</span>`;
-  return `<span class="sync ok" role="status">● Datos al día · ${when}</span>`;
+  return `<span class="sync ok" role="status">● Demo local · ${when}</span>`;
 }
 function syncNow() {
-  if (!navigator.onLine) { notify('Sin conexión: los cambios se guardan en este navegador y se sincronizarán al volver la señal.'); return false; }
+  if (!(window.agroscanOnline ? window.agroscanOnline() : navigator.onLine)) { notify('Sin conexión: los cambios se guardan en este navegador y se marcarán como sincronizados al volver la señal.'); return false; }
   dashSave('agroscan-sync', {last: Date.now(), pending: 0});
   return true;
 }
 function queueChange() {
   const sync = dashState('agroscan-sync', {last: 0, pending: 0});
   sync.pending += 1; dashSave('agroscan-sync', sync);
-  if (navigator.onLine) syncNow();
+  if ((window.agroscanOnline ? window.agroscanOnline() : navigator.onLine)) syncNow();
 }
 
 let dashboardPlot = 'norte';
@@ -126,13 +126,13 @@ function renderDashboard() {
   const priorityHtml = priority.length ? priority.slice(0, 3).map(p => `<article class="priority ${p.risk.level}"><div><span class="pill ${p.risk.level}">${levelAlert[p.risk.level]}</span><h4>${escapeText(p.name)} — ${p.risk.main.headline(p)}</h4><p class="todo">Qué hacer ya: <strong>${p.risk.main.action}.</strong></p></div>${role !== 'cooperativa' ? '<button type="button" class="small-button" data-attend="' + p.id + '">Ya lo hice</button>' : ''}</article>`).join('')
     : '<p class="all-good">Todo en orden hoy: ninguna parcela necesita atención urgente.</p>';
 
-  const cards = data.map(p => `<article class="risk-card ${p.risk.level}"><div class="light" aria-hidden="true"><i></i><i></i><i></i></div><div><h4>${escapeText(p.name)}</h4><p>${p.crop} · ${p.area}</p><strong>Riesgo ${levelText[p.risk.level]}</strong><span class="why">${p.risk.main ? p.risk.main.reason : 'sin alertas'}</span></div></article>`).join('');
+  const cards = data.map(p => `<article class="risk-card ${p.risk.level}"><div class="light" aria-hidden="true"><i></i><i></i><i></i></div><div><h4>${escapeText(p.name)}</h4><p>${p.crop} · ${escapeText(p.area)}</p><strong>Riesgo ${levelText[p.risk.level]}</strong><span class="why">${p.risk.main ? p.risk.main.reason : 'sin alertas'}</span></div></article>`).join('');
 
   const rows = data.map(p => {
     const scan = p.lastScanDate ? `${p.lastScan} · ${p.lastScanDate}` : `${p.lastScan} · hace ${p.inspected} día(s)`;
     const open = dashboardDetail === p.id;
     const detail = open ? `<tr class="detail"><td colspan="4"><div class="signals"><span>Humedad del suelo <b>${p.soil} %</b></span><span>Humedad relativa <b>${p.humidity} %</b></span><span>Temperatura <b>${p.temp} °C${p.frost ? ' (helada prevista)' : ''}</b></span><span>Casos de plaga <b>${p.cases}</b></span><span>Días sin inspección <b>${p.inspected}</b></span></div><p>Puntaje ${p.risk.score}/100: ${p.risk.parts.filter(f => f.points).map(f => `${f.reason} (+${f.points})`).join(' · ') || 'sin factores de riesgo activos.'}</p></td></tr>` : '';
-    return `<tr><td><strong>${escapeText(p.name)}</strong><br><small>${p.crop} · ${p.area} · ${p.zone}</small></td><td>${escapeText(scan)}</td><td><span class="pill ${p.risk.level}">${levelState[p.risk.level]}</span></td><td><button type="button" class="link-button" data-detail="${p.id}" aria-expanded="${open}">${open ? 'Ocultar' : 'Ver detalle'}</button></td></tr>${detail}`;
+    return `<tr><td><strong>${escapeText(p.name)}</strong><br><small>${p.crop} · ${escapeText(p.area)} · ${escapeText(p.zone)}</small></td><td>${escapeText(scan)}</td><td><span class="pill ${p.risk.level}">${levelState[p.risk.level]}</span></td><td><button type="button" class="link-button" data-detail="${p.id}" aria-expanded="${open}">${open ? 'Ocultar' : 'Ver detalle'}</button></td></tr>${detail}`;
   }).join('');
 
   const historyHtml = history.length ? history.slice(0, 6).map(a => `<li><span class="pill ${a.state === 'Detectada' ? 'medio' : 'ok'}">${escapeText(a.state)}</span><div><strong>${escapeText(a.plot)}</strong> — ${escapeText(a.text)}<small>${escapeText(a.date)}</small></div></li>`).join('')
@@ -188,8 +188,8 @@ content.addEventListener('submit', event => {
 });
 content.addEventListener('click', event => {
   const summary = event.target.closest('#dash-more > summary'); if (summary) { dashboardMore = !summary.parentElement.open; return; }
-  if (event.target.id === 'sync-now') { if (syncNow()) notify('Datos sincronizados.'); renderDashboard(); return; }
-  if (event.target.id === 'reset-plots' && role !== 'cooperativa') { savePlots(defaultPlots.map(p => ({...p}))); dashSave('agroscan-alert-history', []); renderDashboard(); notify('Se restablecieron los datos de ejemplo.'); return; }
+  if (event.target.id === 'sync-now') { if (syncNow()) notify('Sincronización simulada completada.'); renderDashboard(); return; }
+  if (event.target.id === 'reset-plots' && role !== 'cooperativa') { savePlots(defaultPlots.map(p => ({...p}))); dashSave('agroscan-risk-log', {}); dashSave('agroscan-alert-history', []); renderDashboard(); notify('Se restablecieron los datos de ejemplo.'); return; }
   const detail = event.target.closest('[data-detail]');
   if (detail) { dashboardDetail = dashboardDetail === detail.dataset.detail ? '' : detail.dataset.detail; renderDashboard(); return; }
   const attend = event.target.closest('[data-attend]');
