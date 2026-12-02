@@ -20,3 +20,7 @@ La aplicación propuesta contempla diagnóstico offline, resultados por voz en e
 ## Trabajo en equipo
 main conserva el avance integrado. develop reúne las funcionalidades. Para iniciar otra tarea usa `git switch develop` y `git switch -c feature/nombre-de-la-tarea`. Integra la rama mediante un pull request hacia develop.
 xd
+
+
+## Panel web de demostración
+La landing (public/index.html) conserva el acceso y registro. Después de ingresar se abre public/dashboard.html a pantalla completa. Los tres perfiles tienen navegación y tareas distintas: agricultor (riesgo, análisis y consultas), técnico (inspecciones y análisis), cooperativa (seguimiento y avisos locales). La sesión usa sessionStorage y los datos de prueba se conservan por cuenta en localStorage. No hay autenticación de servidor, sincronización entre usuarios ni análisis real de fotografías. Usar solo datos ficticios.

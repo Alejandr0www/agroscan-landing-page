@@ -111,9 +111,10 @@ function queueChange() {
 
 let dashboardPlot = 'norte';
 let dashboardDetail = '';
-let dashboardMore = false;
+let dashboardMore = true;
 
 function renderDashboard() {
+  if (!currentId) return;
   const plots = getPlots();
   const log = logScores(plots);
   const data = plots.map(p => ({...p, risk: plotRisk(p)}));
@@ -122,7 +123,7 @@ function renderDashboard() {
   const priority = data.filter(p => p.risk.level !== 'bajo').sort((a, b) => b.risk.score - a.risk.score);
   const selected = data.find(p => p.id === dashboardPlot) || data[0];
 
-  const priorityHtml = priority.length ? priority.slice(0, 3).map(p => `<article class="priority ${p.risk.level}"><div><span class="pill ${p.risk.level}">${levelAlert[p.risk.level]}</span><h4>${escapeText(p.name)} — ${p.risk.main.headline(p)}</h4><p class="todo">Qué hacer ya: <strong>${p.risk.main.action}.</strong></p></div><button type="button" class="small-button" data-attend="${p.id}">Ya lo hice</button></article>`).join('')
+  const priorityHtml = priority.length ? priority.slice(0, 3).map(p => `<article class="priority ${p.risk.level}"><div><span class="pill ${p.risk.level}">${levelAlert[p.risk.level]}</span><h4>${escapeText(p.name)} — ${p.risk.main.headline(p)}</h4><p class="todo">Qué hacer ya: <strong>${p.risk.main.action}.</strong></p></div>${role !== 'cooperativa' ? '<button type="button" class="small-button" data-attend="' + p.id + '">Ya lo hice</button>' : ''}</article>`).join('')
     : '<p class="all-good">Todo en orden hoy: ninguna parcela necesita atención urgente.</p>';
 
   const cards = data.map(p => `<article class="risk-card ${p.risk.level}"><div class="light" aria-hidden="true"><i></i><i></i><i></i></div><div><h4>${escapeText(p.name)}</h4><p>${p.crop} · ${p.area}</p><strong>Riesgo ${levelText[p.risk.level]}</strong><span class="why">${p.risk.main ? p.risk.main.reason : 'sin alertas'}</span></div></article>`).join('');
@@ -137,13 +138,13 @@ function renderDashboard() {
   const historyHtml = history.length ? history.slice(0, 6).map(a => `<li><span class="pill ${a.state === 'Detectada' ? 'medio' : 'ok'}">${escapeText(a.state)}</span><div><strong>${escapeText(a.plot)}</strong> — ${escapeText(a.text)}<small>${escapeText(a.date)}</small></div></li>`).join('')
     : '<li class="empty">Aún no hay alertas atendidas ni análisis. Cuando marques «Ya lo hice» o analices una hoja, aparecerán aquí.</li>';
 
-  content.innerHTML = `<div class="dash-head"><div><p class="eyebrow">PANEL DE RIESGO · DATOS DE EJEMPLO</p><h3>Antes de que se malogre</h3></div><div class="sync-box">${syncLabel()}<button type="button" class="link-button" id="sync-now">Sincronizar ahora</button></div></div>
+  content.innerHTML = `<div class="dash-head"><div><p class="eyebrow">PANEL DE RIESGO · DATOS DE EJEMPLO</p><h3>${role === 'agricultor' ? 'Antes de que se malogre' : 'Seguimiento de parcelas'}</h3></div><div class="sync-box">${syncLabel()}<button type="button" class="link-button" id="sync-now">Sincronizar ahora</button></div></div>
   <section class="dash-block"><h4>Prioridad hoy</h4>${priorityHtml}</section>
-  <section class="dash-block"><div class="block-head"><h4>Tus parcelas</h4><p class="mini-count"><span class="pill bajo">${count('bajo')} sanas</span> <span class="pill medio">${count('medio')} en observación</span> <span class="pill critico">${count('critico')} en alerta</span></p></div><div class="risk-grid">${cards}</div><p class="dash-tip">Analiza una hoja para actualizar el riesgo de una parcela. <button type="button" class="link-button" data-go="scan">Analizar una hoja →</button></p></section>
+  <section class="dash-block"><div class="block-head"><h4>${role === 'agricultor' ? 'Tus parcelas' : 'Parcelas de ejemplo'}</h4><p class="mini-count"><span class="pill bajo">${count('bajo')} sanas</span> <span class="pill medio">${count('medio')} en observación</span> <span class="pill critico">${count('critico')} en alerta</span></p></div><div class="risk-grid">${cards}</div>${role !== 'cooperativa' ? '<p class="dash-tip">Analiza una hoja para actualizar el riesgo de una parcela. <button type="button" class="link-button" data-go="scan">Analizar una hoja →</button></p>' : '<p class="dash-tip">Vista de seguimiento de ejemplo. Las acciones de campo corresponden al agricultor o técnico.</p>'}</section>
   <details class="dash-more" id="dash-more" ${dashboardMore ? 'open' : ''}><summary>Ver más: tendencia, historial y estado de cada parcela</summary>
   <div class="dash-two"><section class="dash-block"><div class="block-head"><h4>Tendencia de riesgo · 14 días</h4><select id="trend-plot" aria-label="Parcela del gráfico">${data.map(p => `<option value="${p.id}" ${p.id === selected.id ? 'selected' : ''}>${escapeText(p.name)}</option>`).join('')}</select></div>${trendChart(riskSeries(selected, log))}<p class="legend"><span class="b-low"></span>Bajo <span class="b-mid"></span>Medio <span class="b-high"></span>Crítico <span class="dot real"></span>Registrado <span class="dot est"></span>Estimado</p></section>
   <section class="dash-block"><h4>Historial de alertas</h4><ul class="alert-history">${historyHtml}</ul></section></div>
-  <section class="dash-block"><h4>Estado de parcelas y cultivos</h4><div class="table-wrap"><table class="plots"><thead><tr><th>Parcela</th><th>Último escaneo / diagnóstico</th><th>Estado</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p><button type="button" class="link-button" id="reset-plots">Restablecer datos de ejemplo</button></p></section></details>`;
+  <section class="dash-block"><h4>Estado de parcelas y cultivos</h4><div class="table-wrap"><table class="plots"><thead><tr><th>Parcela</th><th>Último escaneo / diagnóstico</th><th>Estado</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${role !== 'cooperativa' ? '<p><button type="button" class="link-button" id="reset-plots">Restablecer datos de ejemplo</button></p>' : ''}</section></details>`;
 }
 
 /* Integración con el análisis de hojas */
@@ -188,11 +189,11 @@ content.addEventListener('submit', event => {
 content.addEventListener('click', event => {
   const summary = event.target.closest('#dash-more > summary'); if (summary) { dashboardMore = !summary.parentElement.open; return; }
   if (event.target.id === 'sync-now') { if (syncNow()) notify('Datos sincronizados.'); renderDashboard(); return; }
-  if (event.target.id === 'reset-plots') { savePlots(defaultPlots.map(p => ({...p}))); dashSave('agroscan-alert-history', []); renderDashboard(); notify('Se restablecieron los datos de ejemplo.'); return; }
+  if (event.target.id === 'reset-plots' && role !== 'cooperativa') { savePlots(defaultPlots.map(p => ({...p}))); dashSave('agroscan-alert-history', []); renderDashboard(); notify('Se restablecieron los datos de ejemplo.'); return; }
   const detail = event.target.closest('[data-detail]');
   if (detail) { dashboardDetail = dashboardDetail === detail.dataset.detail ? '' : detail.dataset.detail; renderDashboard(); return; }
   const attend = event.target.closest('[data-attend]');
-  if (attend) {
+  if (attend && role !== 'cooperativa') {
     const plots = getPlots();
     const plot = plots.find(p => p.id === attend.dataset.attend);
     const risk = plotRisk(plot);
@@ -206,6 +207,6 @@ content.addEventListener('click', event => {
   }
 });
 ['online', 'offline'].forEach(type => window.addEventListener(type, () => {
-  if (type === 'online') syncNow();
+  if (type === 'online' && currentId) syncNow();
   if (document.querySelector('#sync-now')) renderDashboard();
 }));

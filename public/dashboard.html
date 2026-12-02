@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroScan | Mi panel</title>
+<link rel="stylesheet" href="assets/styles/styles.css">
+<link rel="stylesheet" href="assets/styles/dashboard.css">
+<script defer src="assets/scripts/app.js"></script>
+<script defer src="assets/scripts/dashboard.js"></script>
+</head>
+<body class="dashboard-page">
+<div class="app-shell is-authenticated" id="dashboard-shell" hidden>
+<aside class="dashboard-sidebar">
+<a class="brand dashboard-brand" href="index.html"><span>✿</span> AgroScan</a>
+<p id="profile-label">MI ESPACIO</p>
+<nav id="dashboard-nav" aria-label="Menú del panel">
+<button data-view="dashboard" class="active">⚑ &nbsp; Resumen</button>
+<button data-view="home">⌂ &nbsp; Mi inicio</button>
+<button data-view="risk">⚑ &nbsp; Seguimiento de parcelas</button>
+<button data-view="scan">✳ &nbsp; Analizar hoja</button>
+<button data-view="history">▤ &nbsp; Historial</button>
+<button data-view="consult">✉ &nbsp; Consultar a un técnico</button>
+<button data-view="segment">▦ &nbsp; Mi espacio por perfil</button>
+<button data-view="settings">⚙ &nbsp; Preferencias</button>
+</nav>
+<div class="aside-foot">Proyecto académico<br>Datos guardados en este navegador</div>
+</aside>
+<main class="app-body">
+<div class="app-top"><div><button id="dashboard-menu" class="small-button" aria-controls="dashboard-nav" aria-expanded="false">☰ Menú</button><span id="account-label">PANEL DE DEMOSTRACIÓN</span></div><button id="logout" class="plain">Cerrar sesión</button></div>
+<div id="app-view"><div id="view-content"></div><p id="app-status" class="status" role="status" aria-live="polite"></p></div>
+</main>
+</div>
+<noscript>Activa JavaScript para utilizar la demostración.</noscript>
+</body>
+</html>
