@@ -25,7 +25,7 @@
     const node=document.querySelector("#global-connection");
     if(!node||!currentId)return;
     const state=store("sync",{last:0,pending:0});
-    node.textContent=(online()?"● Con conexión":"● Sin conexión (demo)")+" · "+state.pending+" pendiente(s)";
+    node.textContent=(online()?"Con conexión":"Sin conexión (demo)")+" · "+state.pending+" pendiente(s)";
   }
   function speak(text){
     if(!("speechSynthesis" in window)){notify("Este navegador no admite lectura por voz.");return;}

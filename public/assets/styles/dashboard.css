@@ -86,3 +86,42 @@ body.sun .sync,body.sun .pill{outline:1px solid currentColor}
 body.sun .dash-more>summary{border:2px solid #173f21}
 #scan-form:has(#scan-plot) label[for=crop],#scan-form:has(#scan-plot) #crop{display:none}
 .app-shell>*,.app-body,#view-content,.dash-two>*{min-width:0}
+
+/* Keep the official horizontal logo inside the sidebar at every width. */
+body.dashboard-page #dashboard-shell .dashboard-sidebar {
+  min-width: 0;
+  overflow-x: hidden;
+}
+body.dashboard-page #dashboard-shell .dashboard-sidebar .dashboard-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 8px;
+}
+body.dashboard-page #dashboard-shell .dashboard-sidebar .dashboard-brand img.brand-logo {
+  display: block;
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 160px;
+  min-width: 0;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  body.dashboard-page #dashboard-shell .dashboard-sidebar .dashboard-brand {
+    width: 170px;
+    padding: 9px 12px;
+  }
+  body.dashboard-page #dashboard-shell .dashboard-sidebar .dashboard-brand img.brand-logo {
+    max-width: 146px;
+  }
+}

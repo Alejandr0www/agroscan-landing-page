@@ -94,9 +94,9 @@ function syncLabel() {
   const sync = dashState('agroscan-sync', {last: 0, pending: 0});
   const ago = sync.last ? Math.max(0, Math.round((Date.now() - sync.last) / 60000)) : null;
   const when = ago === null ? 'aún no sincronizado' : ago < 1 ? 'hace menos de 1 min' : ago < 60 ? `hace ${ago} min` : `el ${new Date(sync.last).toLocaleString('es-PE')}`;
-  if (!(window.agroscanOnline ? window.agroscanOnline() : navigator.onLine)) return `<span class="sync off" role="status">● Sin conexión · ${sync.pending} cambio(s) pendiente(s)</span>`;
-  if (sync.pending) return `<span class="sync wait" role="status">● ${sync.pending} cambio(s) por sincronizar</span>`;
-  return `<span class="sync ok" role="status">● Demo local · ${when}</span>`;
+  if (!(window.agroscanOnline ? window.agroscanOnline() : navigator.onLine)) return `<span class="sync off" role="status">Sin conexión · ${sync.pending} cambio(s) pendiente(s)</span>`;
+  if (sync.pending) return `<span class="sync wait" role="status">${sync.pending} cambio(s) por sincronizar</span>`;
+  return `<span class="sync ok" role="status">Demo local · ${when}</span>`;
 }
 function syncNow() {
   if (!(window.agroscanOnline ? window.agroscanOnline() : navigator.onLine)) { notify('Sin conexión: los cambios se guardan en este navegador y se marcarán como sincronizados al volver la señal.'); return false; }
